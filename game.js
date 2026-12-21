@@ -487,6 +487,8 @@ const petEmojis = {
 };
 
 function startLeaderboard() {
+
+    console.log("Leaderboard function started!");
   const leaderboardList =
     document.getElementById("leaderboardList");
 
