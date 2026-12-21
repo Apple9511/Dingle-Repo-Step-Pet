@@ -393,3 +393,67 @@ select:focus-visible {
         transition: none !important;
     }
 }
+
+
+.walk-container {
+  width: min(90%, 420px);
+  margin: 30px auto;
+  padding: 25px;
+  text-align: center;
+  background: #fffdf2;
+  border: 4px solid #426b4b;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.walk-container h1 {
+  color: #426b4b;
+  font-size: 24px;
+}
+
+.walk-container h2 {
+  font-size: 15px;
+}
+
+.walk-pet {
+  font-size: 85px;
+  margin: 20px 0;
+}
+
+.steps-card {
+  background: #e5f1d9;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.step-number {
+  font-size: 48px;
+  font-weight: bold;
+  color: #426b4b;
+  margin: 10px 0;
+}
+
+.walk-container button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 10px;
+  background: #426b4b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.walk-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.walk-note {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+}

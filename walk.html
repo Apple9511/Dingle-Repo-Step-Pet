@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Paws - Walking Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="walk-container">
+    <h1>Little Paws</h1>
+    <h2>Walking Companion</h2>
+
+    <div class="walk-pet">🐸</div>
+
+    <p>Every step helps your pet!</p>
+
+    <div class="steps-card">
+      <p>YOUR STEPS</p>
+      <div id="stepCount" class="step-number">0</div>
+      <p>steps taken</p>
+    </div>
+
+    <p id="walkStatus">Ready when you are!</p>
+
+    <button id="startButton">Start Walking</button>
+    <button id="stopButton" disabled>Stop Walking</button>
+
+    <p class="walk-note">
+      Keep this page open while walking.
+      Your step count will appear here.
+    </p>
+  </main>
+
+  <script type="module" src="walk.js"></script>
+</body>
+</html>
