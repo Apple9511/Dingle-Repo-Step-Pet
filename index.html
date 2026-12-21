@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Little Paws - Virtual Pet</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <div class="logo">LITTLE PAWS</div>
+            <div class="connection-status" id="connectionStatus">
+                Connecting...
+            </div>
+        </header>
+
+        <section class="pet-card">
+
+            <div class="pet-info">
+                <h1 id="petName">Pip</h1>
+                <p id="petSpecies">Your little companion</p>
+            </div>
+
+            <div class="pet-stage">
+                <div class="pet-sprite" id="petSprite">🐸</div>
+                <div class="pet-shadow"></div>
+            </div>
+
+            <p class="pet-message" id="petMessage">
+                Hello! I'm so happy to see you!
+            </p>
+
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>FULLNESS</span>
+                    <span id="fullnessValue">65%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill fullness-fill" id="fullnessBar"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    <span>HAPPINESS</span>
+                    <span id="happinessValue">75%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill happiness-fill" id="happinessBar"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="coin-card">
+            <span class="coin-icon">🪙</span>
+            <div>
+                <small>YOUR COINS</small>
+                <div class="coin-balance" id="coinBalance">30</div>
+            </div>
+        </section>
+
+        <section class="shop-section">
+
+            <h2>THE FOOD SHOP</h2>
+            <p class="section-description">
+                Buy something tasty for your pet!
+            </p>
+
+            <div class="food-grid">
+
+                <button class="food-item" data-food="apple">
+                    <span class="food-icon">🍎</span>
+                    <span class="food-name">Apple</span>
+                    <span class="food-price">5 coins</span>
+                </button>
+
+                <button class="food-item" data-food="meal">
+                    <span class="food-icon">🍖</span>
+                    <span class="food-name">Big Meal</span>
+                    <span class="food-price">10 coins</span>
+                </button>
+
+                <button class="food-item" data-food="treat">
+                    <span class="food-icon">🍪</span>
+                    <span class="food-name">Treat</span>
+                    <span class="food-price">8 coins</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="profile-section">
+
+            <h2>PET SETTINGS</h2>
+
+            <form id="petForm">
+
+                <label for="petNameInput">Pet name</label>
+                <input
+                    type="text"
+                    id="petNameInput"
+                    maxlength="16"
+                    placeholder="Enter a pet name"
+                    required
+                >
+
+                <label for="speciesSelect">Pet species</label>
+
+                <select id="speciesSelect">
+                    <option value="frog">Frog</option>
+                    <option value="cat">Cat</option>
+                    <option value="dog">Dog</option>
+                    <option value="rabbit">Rabbit</option>
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Save pet
+                </button>
+
+            </form>
+
+        </section>
+
+        <div class="game-message" id="gameMessage" role="status" aria-live="polite">
+            Welcome to Little Paws!
+        </div>
+
+        <button id="resetButton" class="reset-button">
+            Reset demo pet
+        </button>
+
+        <footer>
+            LITTLE PAWS © 2026
+        </footer>
+
+    </main>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>

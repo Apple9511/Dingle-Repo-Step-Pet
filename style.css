@@ -1,0 +1,395 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #70a85a;
+    --dark-green: #416b3b;
+    --cream: #fff7df;
+    --brown: #79543d;
+    --light-brown: #e8c99c;
+    --pink: #f5a6ad;
+    --yellow: #f8d66d;
+}
+
+body {
+    background: #dce9c9;
+    color: var(--brown);
+    font-family: "Nunito", sans-serif;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 5px solid var(--dark-green);
+    box-shadow: 8px 8px 0 rgba(65, 107, 59, 0.25);
+    padding: 22px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 3px dashed var(--light-brown);
+    padding-bottom: 18px;
+}
+
+.logo {
+    font-family: "Press Start 2P", monospace;
+    font-size: 15px;
+    color: var(--dark-green);
+    line-height: 1.7;
+}
+
+.connection-status {
+    font-size: 11px;
+    font-weight: 800;
+    background: #e1efda;
+    color: var(--dark-green);
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.pet-card {
+    text-align: center;
+    background: #e9f1d9;
+    border: 3px solid var(--green);
+    padding: 25px 15px;
+    margin-top: 22px;
+}
+
+.pet-info h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: 19px;
+    line-height: 1.8;
+    color: var(--dark-green);
+}
+
+.pet-info p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.pet-stage {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.pet-sprite {
+    font-size: 105px;
+    line-height: 1.4;
+    image-rendering: pixelated;
+    animation: bounce 2s infinite ease-in-out;
+    cursor: default;
+}
+
+.pet-shadow {
+    width: 90px;
+    height: 12px;
+    background: rgba(65, 107, 59, 0.2);
+    border-radius: 50%;
+    animation: shadow 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes shadow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(0.7);
+        opacity: 0.2;
+    }
+}
+
+.pet-message {
+    display: inline-block;
+    background: white;
+    padding: 12px 18px;
+    border: 2px solid var(--light-brown);
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: white;
+    border: 2px solid var(--light-brown);
+    padding: 15px;
+}
+
+.stat-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    height: 13px;
+    background: #e9e3d8;
+    border: 2px solid #d5c6ae;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+.fullness-fill {
+    width: 65%;
+    background: var(--green);
+}
+
+.happiness-fill {
+    width: 75%;
+    background: var(--pink);
+}
+
+.coin-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    background: var(--yellow);
+    border: 3px solid #d6ad45;
+    padding: 15px;
+}
+
+.coin-icon {
+    font-size: 35px;
+}
+
+.coin-card small {
+    font-weight: 900;
+    font-size: 11px;
+}
+
+.coin-balance {
+    font-family: "Press Start 2P", monospace;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.shop-section,
+.profile-section {
+    margin-top: 25px;
+}
+
+h2 {
+    font-family: "Press Start 2P", monospace;
+    color: var(--dark-green);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.section-description {
+    font-size: 13px;
+    margin: 8px 0 15px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.food-item {
+    border: 2px solid var(--light-brown);
+    background: white;
+    color: var(--brown);
+    padding: 15px 5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    font-family: "Nunito", sans-serif;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.food-item:hover {
+    transform: translateY(-4px);
+    background: #f5f1e4;
+}
+
+.food-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.food-icon {
+    font-size: 32px;
+}
+
+.food-name {
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.food-price {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--dark-green);
+}
+
+.profile-section {
+    background: #f1e5c9;
+    padding: 18px;
+    border: 2px solid var(--light-brown);
+}
+
+#petForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--light-brown);
+    background: white;
+    color: var(--brown);
+    font: inherit;
+    border-radius: 4px;
+}
+
+.primary-button {
+    padding: 13px;
+    border: 0;
+    background: var(--green);
+    color: white;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: var(--dark-green);
+}
+
+.game-message {
+    margin-top: 20px;
+    padding: 13px;
+    background: #e9f1d9;
+    border: 2px dashed var(--green);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.reset-button {
+    display: block;
+    margin: 18px auto 0;
+    background: transparent;
+    border: 0;
+    color: #987b69;
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+footer {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px dashed var(--light-brown);
+    text-align: center;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #315eae;
+    outline-offset: 3px;
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        padding: 14px;
+        border-width: 4px;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .food-grid {
+        gap: 6px;
+    }
+
+    .food-item {
+        padding: 12px 3px;
+    }
+
+    .food-name {
+        font-size: 11px;
+    }
+
+    .food-price {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pet-sprite,
+    .pet-shadow {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
