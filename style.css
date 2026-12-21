@@ -457,3 +457,57 @@ select:focus-visible {
   color: #666;
   line-height: 1.6;
 }
+
+
+.leaderboard {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #fffdf2;
+  border: 3px solid #426b4b;
+  border-radius: 18px;
+}
+
+.leaderboard h2 {
+  text-align: center;
+  color: #426b4b;
+}
+
+.leaderboard > p {
+  text-align: center;
+  color: #777;
+}
+
+.leaderboard-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin: 8px 0;
+  background: #e5f1d9;
+  border-radius: 12px;
+}
+
+.leaderboard-rank {
+  min-width: 35px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.leaderboard-pet {
+  font-size: 30px;
+}
+
+.leaderboard-info {
+  flex: 1;
+}
+
+.leaderboard-name {
+  font-weight: bold;
+}
+
+.leaderboard-coins {
+  font-weight: bold;
+  color: #426b4b;
+}
+

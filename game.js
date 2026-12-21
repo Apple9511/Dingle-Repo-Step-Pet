@@ -13,6 +13,8 @@ import {
     updateDoc,
     onSnapshot,
     runTransaction,
+    collection,
+    query,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -451,6 +453,7 @@ onAuthStateChanged(auth, async (user) => {
     if (user) {
 
         await initialisePet(user);
+        startLeaderboard();
 
     } else {
 
@@ -474,3 +477,90 @@ onAuthStateChanged(auth, async (user) => {
     }
 
 });
+
+
+const petEmojis = {
+  frog: "🐸",
+  cat: "🐱",
+  dog: "🐶",
+  rabbit: "🐰"
+};
+
+function startLeaderboard() {
+  const leaderboardList =
+    document.getElementById("leaderboardList");
+
+  const leaderboardStatus =
+    document.getElementById("leaderboardStatus");
+
+  const petsCollection = collection(db, "pets");
+
+  const petsQuery = query(petsCollection);
+
+  onSnapshot(petsQuery, (snapshot) => {
+    const players = [];
+
+    snapshot.forEach((petDocument) => {
+      const pet = petDocument.data();
+
+      players.push({
+        id: petDocument.id,
+        name: pet.name || "Unnamed Pet",
+        species: pet.species || "frog",
+        coins: Number(pet.coins) || 0
+      });
+    });
+
+    players.sort((a, b) => b.coins - a.coins);
+
+    leaderboardList.innerHTML = "";
+
+    if (players.length === 0) {
+      leaderboardStatus.textContent = "No players yet!";
+      return;
+    }
+
+    leaderboardStatus.textContent =
+      `${players.length} player(s) competing`;
+
+    players.forEach((player, index) => {
+      const entry = document.createElement("div");
+      entry.className = "leaderboard-entry";
+
+      const rank = document.createElement("div");
+      rank.className = "leaderboard-rank";
+
+      const medals = ["🥇", "🥈", "🥉"];
+      rank.textContent = medals[index] || `#${index + 1}`;
+
+      const pet = document.createElement("div");
+      pet.className = "leaderboard-pet";
+      pet.textContent = petEmojis[player.species] || "🐾";
+
+      const info = document.createElement("div");
+      info.className = "leaderboard-info";
+
+      const name = document.createElement("div");
+      name.className = "leaderboard-name";
+      name.textContent = player.name;
+
+      const coins = document.createElement("div");
+      coins.className = "leaderboard-coins";
+      coins.textContent = `${player.coins} coins`;
+
+      info.appendChild(name);
+      info.appendChild(coins);
+
+      entry.appendChild(rank);
+      entry.appendChild(pet);
+      entry.appendChild(info);
+
+      leaderboardList.appendChild(entry);
+    });
+
+  }, (error) => {
+    console.error("Leaderboard error:", error);
+    leaderboardStatus.textContent =
+      "Could not load the leaderboard.";
+  });
+}
