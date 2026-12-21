@@ -566,3 +566,23 @@ function startLeaderboard() {
       "Could not load the leaderboard.";
   });
 }
+
+function generateWalkQRCode() {
+  const qrContainer = document.getElementById("qrCode");
+
+  if (!qrContainer || !window.QRCode) {
+    console.error("QR code library or container unavailable.");
+    return;
+  }
+
+  const walkURL = new URL("./walk.html", window.location.href).href;
+
+  new QRCode(qrContainer, {
+    text: walkURL,
+    width: 200,
+    height: 200,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+generateWalkQRCode();

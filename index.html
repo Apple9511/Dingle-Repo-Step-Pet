@@ -6,7 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Little Paws - Virtual Pet</title>
+    <title>Step Pet</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
 
@@ -18,7 +19,7 @@
     <main class="game-container">
 
         <header class="game-header">
-            <div class="logo">LITTLE PAWS</div>
+            <div class="logo">STEP PET</div>
             <div class="connection-status" id="connectionStatus">
                 Connecting...
             </div>
@@ -27,7 +28,7 @@
         <section class="pet-card">
 
             <div class="pet-info">
-                <h1 id="petName">Pip</h1>
+                <h1 id="petName">An Phiast</h1>
                 <p id="petSpecies">Your little companion</p>
             </div>
 
@@ -107,6 +108,13 @@
 
         </section>
 
+
+        <section class="qr-section">
+            <h2>📱 Join the Competition!</h2>
+            <p>Scan this QR code with your phone to start walking.</p>
+            <div id="qrCode"></div>
+            <p>Open your camera and scan to join!</p>
+        </section>
 
     <section class="leaderboard">
         <h2>🏆 Walking Champions</h2>

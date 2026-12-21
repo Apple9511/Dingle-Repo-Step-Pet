@@ -511,3 +511,26 @@ select:focus-visible {
   color: #426b4b;
 }
 
+
+.qr-section {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 24px;
+  text-align: center;
+  background: #fffdf2;
+  border: 3px solid #426b4b;
+  border-radius: 18px;
+}
+
+#qrCode {
+  display: flex;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+#qrCode img {
+  padding: 10px;
+  background: white;
+}
+
+
