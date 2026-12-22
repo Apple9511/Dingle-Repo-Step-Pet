@@ -23,7 +23,7 @@ import {
 // ------------------------------------
 
 const defaultPet = {
-    name: "Pip",
+    name: "An Phiast",
     species: "frog",
     fullness: 65,
     happiness: 75,
