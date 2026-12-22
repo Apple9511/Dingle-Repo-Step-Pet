@@ -11,7 +11,8 @@ import {
   getDoc,
   setDoc,
   updateDoc,
-  increment
+  increment,
+  onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 
@@ -32,6 +33,8 @@ const STEP_COOLDOWN = 350;
 
 
 let playerId = null;
+let petRef = null;
+
 
 async function initialisePlayer() {
   try {
@@ -54,19 +57,37 @@ async function initialisePlayer() {
     });
 
     playerId = user.uid;
+    petRef = doc(db, "pets", playerId);
 
-    const petRef = doc(db, "pets", playerId);
     const petSnapshot = await getDoc(petRef);
 
     if (!petSnapshot.exists()) {
       await setDoc(petRef, {
-        name: "Walker-" + playerId.slice(0, 4),
+        name: "Walker",
         species: "frog",
         fullness: 65,
         happiness: 75,
         coins: 30
       });
     }
+
+    // Display the saved pet name.
+    const petData = (await getDoc(petRef)).data();
+
+    document.getElementById("petNameInput").value =
+      petData.name || "Walker";
+
+    // Listen for changes to this player's pet.
+    onSnapshot(petRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const pet = snapshot.data();
+
+        document.getElementById("mobileCoins").textContent =
+          pet.coins ?? 0;
+      }
+    }, (error) => {
+      console.error("Pet update error:", error);
+    });
 
     document.getElementById("playerStatus").textContent =
       "Connected! Your pet is ready 🐸";
@@ -80,6 +101,40 @@ async function initialisePlayer() {
       "Could not connect. Please refresh and try again.";
   }
 }
+
+
+async function savePetName() {
+  if (!petRef) return;
+
+  const nameInput = document.getElementById("petNameInput");
+  const nameStatus = document.getElementById("nameStatus");
+
+  const newName = nameInput.value.trim();
+
+  if (!newName) {
+    nameStatus.textContent = "Please enter a pet name!";
+    return;
+  }
+
+  try {
+    await updateDoc(petRef, {
+      name: newName
+    });
+
+    nameStatus.textContent = "Pet name saved! 🐾";
+
+  } catch (error) {
+    console.error("Name update failed:", error);
+    nameStatus.textContent = "Could not save your pet name.";
+  }
+}
+
+document.getElementById("savePetName").addEventListener(
+  "click",
+  savePetName
+);
+
+
 
 startButton.disabled = true;
 

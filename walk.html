@@ -23,7 +23,29 @@
     </div>
 
    <p id="walkStatus">Ready when you are!</p>
+   
    <p id="playerStatus">Connecting to Firebase...</p>
+
+   <div class="mobile-pet-card">
+     <h3>Your Pet</h3>
+
+    <div class="mobile-coins">
+    🪙 <span id="mobileCoins">0</span> coins
+  </div>
+
+  <label for="petNameInput">Pet name</label>
+  <input
+    type="text"
+    id="petNameInput"
+    maxlength="16"
+    placeholder="Enter your pet's name"
+  >
+
+  <button id="savePetName">Save Pet Name</button>
+
+  <p id="nameStatus"></p>
+</div>
+
 
    <button id="startButton">Start Walking</button>
    <button id="stopButton" disabled>Stop Walking</button>
