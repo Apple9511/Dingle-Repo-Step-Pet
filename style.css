@@ -1,3 +1,29 @@
+/* STEP PET — FRUTIGER AERO THEME
+   Replace your existing style.css with this file.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --sky: #73d8f4;
+    --sky-deep: #259dcc;
+    --blue: #168fc4;
+    --blue-dark: #126b9c;
+    --aqua: #7de8dc;
+    --mint: #a9f0cf;
+    --green: #63c987;
+    --green-dark: #278b62;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.82);
+    --ink: #24566d;
+    --muted: #568195;
+    --pink: #ff9fca;
+    --gold: #ffd76b;
+    --line: rgba(255, 255, 255, 0.8);
+    --shadow: 0 12px 30px rgba(24, 111, 153, 0.18);
+    --inset: inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(40,130,165,.08);
+}
 
 * {
     box-sizing: border-box;
@@ -5,78 +31,124 @@
     padding: 0;
 }
 
-:root {
-    --green: #70a85a;
-    --dark-green: #416b3b;
-    --cream: #fff7df;
-    --brown: #79543d;
-    --light-brown: #e8c99c;
-    --pink: #f5a6ad;
-    --yellow: #f8d66d;
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-    background: #dce9c9;
-    color: var(--brown);
-    font-family: "Nunito", sans-serif;
     min-height: 100vh;
     padding: 25px 15px;
+    color: var(--ink);
+    font-family: "Nunito", "Trebuchet MS", sans-serif;
+    background:
+        radial-gradient(ellipse at 14% 12%, rgba(255,255,255,.95) 0 3%, transparent 25%),
+        radial-gradient(ellipse at 88% 18%, rgba(255,255,255,.65) 0 2%, transparent 22%),
+        radial-gradient(ellipse at 75% 82%, rgba(111,239,213,.42), transparent 30%),
+        linear-gradient(145deg, #baf3f7 0%, #82d9f3 42%, #a8edcf 100%);
+    background-attachment: fixed;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-container,
+.walk-container,
+.leaderboard,
+.qr-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(225,250,255,.68));
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 28px;
+    box-shadow: var(--shadow), var(--inset);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.game-container::before,
+.walk-container::before,
+.leaderboard::before,
+.qr-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 42%;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,.42), transparent);
+    pointer-events: none;
 }
 
 .game-container {
     width: 100%;
     max-width: 650px;
     margin: 0 auto;
-    background: var(--cream);
-    border: 5px solid var(--dark-green);
-    box-shadow: 8px 8px 0 rgba(65, 107, 59, 0.25);
     padding: 22px;
 }
 
 .game-header {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    border-bottom: 3px dashed var(--light-brown);
     padding-bottom: 18px;
+    border-bottom: 1px solid rgba(43,157,190,.22);
 }
 
 .logo {
-    font-family: "Press Start 2P", monospace;
-    font-size: 15px;
-    color: var(--dark-green);
-    line-height: 1.7;
+    color: #1689b8;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 0 white, 0 4px 8px rgba(25,126,164,.18);
 }
 
 .connection-status {
+    padding: 8px 14px;
+    color: #187b69;
+    background: linear-gradient(180deg, #eafff5, #b9f1d8);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(36,144,111,.13), var(--inset);
     font-size: 11px;
-    font-weight: 800;
-    background: #e1efda;
-    color: var(--dark-green);
-    padding: 8px 12px;
-    border-radius: 20px;
+    font-weight: 900;
 }
 
 .pet-card {
-    text-align: center;
-    background: #e9f1d9;
-    border: 3px solid var(--green);
-    padding: 25px 15px;
+    position: relative;
     margin-top: 22px;
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 25px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 65%),
+        linear-gradient(145deg, rgba(175,244,249,.8), rgba(190,246,220,.76));
+    box-shadow: var(--inset), 0 8px 20px rgba(30,139,170,.12);
 }
 
 .pet-info h1 {
-    font-family: "Press Start 2P", monospace;
-    font-size: 19px;
-    line-height: 1.8;
-    color: var(--dark-green);
+    color: #147da9;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.5;
+    text-shadow: 0 2px white;
 }
 
 .pet-info p {
-    font-size: 14px;
     margin-top: 5px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .pet-stage {
@@ -91,7 +163,7 @@ body {
 .pet-sprite {
     font-size: 105px;
     line-height: 1.4;
-    image-rendering: pixelated;
+    filter: drop-shadow(0 10px 5px rgba(28,111,127,.18));
     animation: bounce 2s infinite ease-in-out;
     cursor: default;
 }
@@ -99,39 +171,32 @@ body {
 .pet-shadow {
     width: 90px;
     height: 12px;
-    background: rgba(65, 107, 59, 0.2);
+    background: rgba(31,130,147,.2);
     border-radius: 50%;
+    filter: blur(2px);
     animation: shadow 2s infinite ease-in-out;
 }
 
 @keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 @keyframes shadow {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.5;
-    }
-    50% {
-        transform: scale(0.7);
-        opacity: 0.2;
-    }
+    0%, 100% { transform: scale(1); opacity: .5; }
+    50% { transform: scale(.7); opacity: .2; }
 }
 
 .pet-message {
     display: inline-block;
-    background: white;
     padding: 12px 18px;
-    border: 2px solid var(--light-brown);
-    border-radius: 12px;
-    font-weight: 800;
+    color: #28647a;
+    background: linear-gradient(180deg, #fff, #e9fbff);
+    border: 1px solid white;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(35,130,157,.12), var(--inset);
     font-size: 14px;
+    font-weight: 800;
 }
 
 .stats {
@@ -141,41 +206,67 @@ body {
     margin-top: 20px;
 }
 
+.stat-card,
+.mobile-stat {
+    min-width: 0;
+}
+
 .stat-card {
-    background: white;
-    border: 2px solid var(--light-brown);
     padding: 15px;
+    background: var(--glass);
+    border: 1px solid white;
+    border-radius: 18px;
+    box-shadow: var(--inset), 0 5px 14px rgba(40,130,160,.09);
 }
 
 .stat-heading {
     display: flex;
     justify-content: space-between;
     gap: 5px;
+    margin-bottom: 10px;
+    color: #34748b;
     font-size: 10px;
     font-weight: 900;
-    margin-bottom: 12px;
+    letter-spacing: .7px;
 }
 
 .progress-track {
-    height: 13px;
-    background: #e9e3d8;
-    border: 2px solid #d5c6ae;
+    width: 100%;
+    height: 15px;
     overflow: hidden;
+    background: linear-gradient(180deg, #c9e8ed, #eafcff);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+    box-shadow: inset 0 2px 5px rgba(32,111,139,.16);
 }
 
 .progress-fill {
+    position: relative;
     height: 100%;
-    transition: width 0.4s ease;
+    border-radius: 999px;
+    transition: width .4s ease;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 1px 3px rgba(20,100,130,.16);
+}
+
+.progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    right: 5px;
+    height: 38%;
+    border-radius: 999px;
+    background: rgba(255,255,255,.38);
 }
 
 .fullness-fill {
     width: 65%;
-    background: var(--green);
+    background: linear-gradient(90deg, #36b978, #a4ed9c);
 }
 
 .happiness-fill {
     width: 75%;
-    background: var(--pink);
+    background: linear-gradient(90deg, #ff91b9, #ffc4a4);
 }
 
 .coin-card {
@@ -184,24 +275,30 @@ body {
     justify-content: center;
     gap: 15px;
     margin-top: 20px;
-    background: var(--yellow);
-    border: 3px solid #d6ad45;
     padding: 15px;
+    color: #805c1c;
+    background: linear-gradient(180deg, #fff5b9, #ffd66c 55%, #ffc94e);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 20px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.9), 0 6px 15px rgba(174,130,39,.16);
 }
 
 .coin-icon {
     font-size: 35px;
+    filter: drop-shadow(0 3px 2px rgba(140,98,20,.18));
 }
 
 .coin-card small {
-    font-weight: 900;
     font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
 .coin-balance {
-    font-family: "Press Start 2P", monospace;
-    font-size: 20px;
-    margin-top: 8px;
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: 900;
+    text-shadow: 0 1px rgba(255,255,255,.8);
 }
 
 .shop-section,
@@ -210,67 +307,84 @@ body {
 }
 
 h2 {
-    font-family: "Press Start 2P", monospace;
-    color: var(--dark-green);
-    font-size: 13px;
-    line-height: 1.8;
+    color: #167da7;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-shadow: 0 1px white;
 }
 
-.section-description {
-    font-size: 13px;
+.section-description,
+.shop-section > p {
     margin: 8px 0 15px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .food-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
 
 .food-item {
-    border: 2px solid var(--light-brown);
-    background: white;
-    color: var(--brown);
-    padding: 15px 5px;
-    cursor: pointer;
     display: flex;
+    min-width: 0;
     flex-direction: column;
     align-items: center;
     gap: 9px;
+    padding: 15px 5px;
+    color: #28647a;
+    background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(220,248,255,.86));
+    border: 1px solid white;
+    border-radius: 19px;
+    box-shadow: var(--inset), 0 5px 12px rgba(37,130,157,.11);
+    cursor: pointer;
     font-family: "Nunito", sans-serif;
-    transition: transform 0.15s, background 0.15s;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 
 .food-item:hover {
     transform: translateY(-4px);
-    background: #f5f1e4;
+    box-shadow: var(--inset), 0 9px 18px rgba(37,130,157,.2);
+    filter: saturate(1.08);
+}
+
+.food-item:active,
+.walk-container button:active,
+.primary-button:active {
+    transform: translateY(1px) scale(.98);
 }
 
 .food-item:disabled {
-    opacity: 0.45;
+    opacity: .45;
     cursor: not-allowed;
     transform: none;
 }
 
 .food-icon {
     font-size: 32px;
+    filter: drop-shadow(0 3px 2px rgba(35,110,130,.13));
 }
 
 .food-name {
-    font-weight: 900;
     font-size: 13px;
+    font-weight: 900;
 }
 
 .food-price {
+    color: #268c70;
     font-size: 11px;
-    font-weight: 800;
-    color: var(--dark-green);
+    font-weight: 900;
 }
 
 .profile-section {
-    background: #f1e5c9;
     padding: 18px;
-    border: 2px solid var(--light-brown);
+    background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(205,243,250,.72));
+    border: 1px solid white;
+    border-radius: 21px;
+    box-shadow: var(--inset);
 }
 
 #petForm {
@@ -281,6 +395,7 @@ h2 {
 }
 
 label {
+    color: #39758b;
     font-size: 12px;
     font-weight: 900;
 }
@@ -288,32 +403,45 @@ label {
 input,
 select {
     width: 100%;
-    padding: 12px;
-    border: 2px solid var(--light-brown);
-    background: white;
-    color: var(--brown);
+    padding: 12px 14px;
+    color: #24566d;
+    background: linear-gradient(180deg, #fff, #f0fbff);
+    border: 1px solid #b7e5ef;
+    border-radius: 13px;
+    box-shadow: inset 0 2px 4px rgba(35,118,145,.08), 0 1px 0 white;
     font: inherit;
-    border-radius: 4px;
 }
 
-.primary-button {
-    padding: 13px;
-    border: 0;
-    background: var(--green);
+input::placeholder {
+    color: #8aafbd;
+}
+
+.primary-button,
+#savePetName {
+    padding: 13px 18px;
     color: white;
+    background: linear-gradient(180deg, #70dfa5, #2eae7b);
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 12px rgba(28,139,99,.2);
     font-weight: 900;
     cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
 }
 
-.primary-button:hover {
-    background: var(--dark-green);
+.primary-button:hover,
+#savePetName:hover {
+    filter: brightness(1.06) saturate(1.1);
 }
 
 .game-message {
     margin-top: 20px;
     padding: 13px;
-    background: #e9f1d9;
-    border: 2px dashed var(--green);
+    color: #26765f;
+    background: linear-gradient(180deg, #effff7, #c9f5df);
+    border: 1px solid white;
+    border-radius: 15px;
+    box-shadow: var(--inset);
     text-align: center;
     font-size: 13px;
     font-weight: 800;
@@ -322,30 +450,343 @@ select {
 .reset-button {
     display: block;
     margin: 18px auto 0;
+    padding: 7px 12px;
+    color: #6b98a8;
     background: transparent;
     border: 0;
-    color: #987b69;
-    text-decoration: underline;
     cursor: pointer;
     font: inherit;
     font-size: 12px;
+    text-decoration: underline;
 }
 
 footer {
     margin-top: 25px;
     padding-top: 15px;
-    border-top: 2px dashed var(--light-brown);
+    color: #6092a2;
+    border-top: 1px solid rgba(43,157,190,.22);
     text-align: center;
     font-size: 10px;
     font-weight: 900;
+    letter-spacing: 1.5px;
 }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-    outline: 3px solid #315eae;
+    outline: 3px solid #168fc4;
     outline-offset: 3px;
 }
+
+/* WALKING / MOBILE PAGE */
+
+.walk-container {
+    width: min(90%, 420px);
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.walk-container h1 {
+    color: #1689b8;
+    font-size: 30px;
+    font-weight: 900;
+    text-shadow: 0 2px white, 0 4px 8px rgba(25,126,164,.16);
+}
+
+.walk-container h2 {
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+.walk-pet {
+    margin: 20px 0;
+    font-size: 85px;
+    filter: drop-shadow(0 9px 5px rgba(28,111,127,.18));
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.steps-card {
+    margin: 20px 0;
+    padding: 20px;
+    color: #28647a;
+    background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(177,239,244,.72));
+    border: 1px solid white;
+    border-radius: 22px;
+    box-shadow: var(--inset), 0 7px 17px rgba(35,130,157,.12);
+}
+
+.steps-card p {
+    color: #568195;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.step-number {
+    margin: 10px 0;
+    color: #1689b8;
+    font-size: 48px;
+    font-weight: 900;
+    text-shadow: 0 2px white;
+}
+
+.walk-container button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    color: white;
+    background: linear-gradient(180deg, #55c8e8, #168fc4);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 15px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 12px rgba(24,111,153,.2);
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.walk-container button:hover {
+    filter: brightness(1.07);
+}
+
+.walk-container button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.walk-note {
+    color: #648b9b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#walkStatus,
+#playerStatus,
+#nameStatus {
+    color: #4d8192;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mobile-pet-card {
+    margin: 20px 0;
+    padding: 18px;
+    background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(190,243,232,.72));
+    border: 1px solid white;
+    border-radius: 21px;
+    box-shadow: var(--inset), 0 6px 15px rgba(35,130,157,.1);
+}
+
+.mobile-pet-card h3 {
+    color: #167da7;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.mobile-coins {
+    margin: 15px 0;
+    color: #96701f;
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 1px white;
+}
+
+.mobile-pet-card input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: linear-gradient(180deg, #fff, #f0fbff);
+    border: 1px solid #b7e5ef;
+    border-radius: 13px;
+    font-size: 16px;
+}
+
+.mobile-pet-card button {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: linear-gradient(180deg, #70dfa5, #2eae7b);
+    border: 1px solid white;
+    border-radius: 13px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 4px 10px rgba(28,139,99,.17);
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.mobile-stats {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.mobile-stat {
+    width: 100%;
+}
+
+.mobile-stat .stat-heading {
+    margin-bottom: 7px;
+}
+
+.mobile-stat .progress-track {
+    height: 14px;
+}
+
+.mobile-stat .fullness-fill {
+    background: linear-gradient(90deg, #36b978, #a4ed9c);
+}
+
+.mobile-stat .happiness-fill {
+    background: linear-gradient(90deg, #ff91b9, #ffc4a4);
+}
+
+.mobile-shop {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(255,255,255,.42);
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 18px;
+}
+
+.mobile-shop .food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mobile-shop .food-item {
+    min-width: 0;
+    padding: 12px 5px;
+    gap: 6px;
+}
+
+.mobile-shop .food-icon {
+    font-size: 28px;
+}
+
+.mobile-shop .food-name {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.mobile-shop .food-price {
+    font-size: 11px;
+}
+
+.mobile-shop .food-item:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#shopMessage {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #26765f;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* LEADERBOARD AND QR */
+
+.leaderboard {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 24px;
+}
+
+.leaderboard h2 {
+    text-align: center;
+}
+
+.leaderboard > p {
+    margin-top: 7px;
+    color: #648b9b;
+    text-align: center;
+}
+
+#leaderboardStatus {
+    margin-top: 15px;
+    color: #648b9b;
+    text-align: center;
+    font-size: 13px;
+}
+
+.leaderboard-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+    padding: 12px;
+    background: linear-gradient(110deg, rgba(255,255,255,.95), rgba(194,242,235,.78));
+    border: 1px solid white;
+    border-radius: 16px;
+    box-shadow: var(--inset), 0 4px 10px rgba(35,130,157,.08);
+}
+
+.leaderboard-rank {
+    min-width: 35px;
+    color: #1689b8;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.leaderboard-pet {
+    font-size: 30px;
+}
+
+.leaderboard-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.leaderboard-name {
+    color: #28647a;
+    font-weight: 900;
+}
+
+.leaderboard-coins {
+    color: #268c70;
+    font-weight: 900;
+}
+
+.qr-section {
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 24px;
+    text-align: center;
+}
+
+.qr-section h2 {
+    margin-bottom: 8px;
+}
+
+.qr-section p {
+    color: #648b9b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#qrCode {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+#qrCode img,
+#qrCode canvas {
+    max-width: 100%;
+    padding: 10px;
+    background: white;
+    border: 1px solid #d5f1f5;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(35,130,157,.12);
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 450px) {
     body {
@@ -354,11 +795,11 @@ select:focus-visible {
 
     .game-container {
         padding: 14px;
-        border-width: 4px;
+        border-radius: 22px;
     }
 
     .logo {
-        font-size: 12px;
+        font-size: 16px;
     }
 
     .stats {
@@ -380,284 +821,32 @@ select:focus-visible {
     .food-price {
         font-size: 10px;
     }
+
+    .walk-container {
+        width: 100%;
+        margin: 12px auto;
+        padding: 20px 16px;
+        border-radius: 23px;
+    }
+
+    .leaderboard,
+    .qr-section {
+        padding: 18px;
+        border-radius: 22px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .pet-sprite,
-    .pet-shadow {
+    .pet-shadow,
+    .walk-pet {
         animation: none;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         transition: none !important;
     }
 }
-
-
-.walk-container {
-  width: min(90%, 420px);
-  margin: 30px auto;
-  padding: 25px;
-  text-align: center;
-  background: #fffdf2;
-  border: 4px solid #426b4b;
-  border-radius: 20px;
-  box-sizing: border-box;
-}
-
-.walk-container h1 {
-  color: #426b4b;
-  font-size: 24px;
-}
-
-.walk-container h2 {
-  font-size: 15px;
-}
-
-.walk-pet {
-  font-size: 85px;
-  margin: 20px 0;
-}
-
-.steps-card {
-  background: #e5f1d9;
-  border-radius: 16px;
-  padding: 20px;
-  margin: 20px 0;
-}
-
-.step-number {
-  font-size: 48px;
-  font-weight: bold;
-  color: #426b4b;
-  margin: 10px 0;
-}
-
-.walk-container button {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 12px 0;
-  border: none;
-  border-radius: 10px;
-  background: #426b4b;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.walk-container button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.walk-note {
-  font-size: 12px;
-  color: #666;
-  line-height: 1.6;
-}
-
-
-.leaderboard {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 24px;
-  background: #fffdf2;
-  border: 3px solid #426b4b;
-  border-radius: 18px;
-}
-
-.leaderboard h2 {
-  text-align: center;
-  color: #426b4b;
-}
-
-.leaderboard > p {
-  text-align: center;
-  color: #777;
-}
-
-.leaderboard-entry {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  margin: 8px 0;
-  background: #e5f1d9;
-  border-radius: 12px;
-}
-
-.leaderboard-rank {
-  min-width: 35px;
-  font-weight: bold;
-  font-size: 18px;
-}
-
-.leaderboard-pet {
-  font-size: 30px;
-}
-
-.leaderboard-info {
-  flex: 1;
-}
-
-.leaderboard-name {
-  font-weight: bold;
-}
-
-.leaderboard-coins {
-  font-weight: bold;
-  color: #426b4b;
-}
-
-
-.qr-section {
-  max-width: 400px;
-  margin: 30px auto;
-  padding: 24px;
-  text-align: center;
-  background: #fffdf2;
-  border: 3px solid #426b4b;
-  border-radius: 18px;
-}
-
-#qrCode {
-  display: flex;
-  justify-content: center;
-  margin: 20px auto;
-}
-
-#qrCode img {
-  padding: 10px;
-  background: white;
-}
-
-
-.mobile-pet-card {
-  background: #e5f1d9;
-  border: 2px solid #426b4b;
-  border-radius: 15px;
-  padding: 18px;
-  margin: 20px 0;
-}
-
-.mobile-pet-card h3 {
-  color: #426b4b;
-}
-
-.mobile-coins {
-  font-size: 24px;
-  font-weight: bold;
-  color: #426b4b;
-  margin: 15px 0;
-}
-
-.mobile-pet-card input {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 10px 0;
-  border: 2px solid #426b4b;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-.mobile-pet-card button {
-  width: 100%;
-  padding: 12px;
-  background: #426b4b;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-
-.mobile-stats {
-  display: grid;
-  gap: 16px;
-  margin-top: 20px;
-  text-align: left;
-}
-
-.mobile-stat {
-  width: 100%;
-}
-
-.stat-heading {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 7px;
-  font-weight: bold;
-}
-
-.progress-track {
-  width: 100%;
-  height: 14px;
-  background: #ddd;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 20px;
-  transition: width 0.3s ease;
-}
-
-.fullness-fill {
-  background: #65bd65;
-}
-
-.happiness-fill {
-  background: #e9b64d;
-}
-
-.mobile-shop {
-  margin-top: 25px;
-  padding: 18px;
-}
-
-.mobile-shop .food-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.mobile-shop .food-item {
-  min-width: 0;
-  padding: 12px 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.mobile-shop .food-icon {
-  font-size: 28px;
-}
-
-.mobile-shop .food-name {
-  font-weight: bold;
-}
-
-.mobile-shop .food-price {
-  font-size: 12px;
-}
-
-.mobile-shop .food-item:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-#shopMessage {
-  margin-top: 12px;
-  min-height: 20px;
-}
-
-
