@@ -534,3 +534,130 @@ select:focus-visible {
 }
 
 
+.mobile-pet-card {
+  background: #e5f1d9;
+  border: 2px solid #426b4b;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.mobile-pet-card h3 {
+  color: #426b4b;
+}
+
+.mobile-coins {
+  font-size: 24px;
+  font-weight: bold;
+  color: #426b4b;
+  margin: 15px 0;
+}
+
+.mobile-pet-card input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid #426b4b;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.mobile-pet-card button {
+  width: 100%;
+  padding: 12px;
+  background: #426b4b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+
+.mobile-stats {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.mobile-stat {
+  width: 100%;
+}
+
+.stat-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.fullness-fill {
+  background: #65bd65;
+}
+
+.happiness-fill {
+  background: #e9b64d;
+}
+
+.mobile-shop {
+  margin-top: 25px;
+  padding: 18px;
+}
+
+.mobile-shop .food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-shop .food-item {
+  min-width: 0;
+  padding: 12px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.mobile-shop .food-icon {
+  font-size: 28px;
+}
+
+.mobile-shop .food-name {
+  font-weight: bold;
+}
+
+.mobile-shop .food-price {
+  font-size: 12px;
+}
+
+.mobile-shop .food-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#shopMessage {
+  margin-top: 12px;
+  min-height: 20px;
+}
+
+

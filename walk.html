@@ -33,6 +33,59 @@
     🪙 <span id="mobileCoins">0</span> coins
   </div>
 
+
+<div class="mobile-stats">
+  <div class="mobile-stat">
+    <div class="stat-heading">
+      <span>FULLNESS</span>
+      <span id="fullnessValue">65%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill fullness-fill" id="fullnessBar"></div>
+    </div>
+  </div>
+
+  <div class="mobile-stat">
+    <div class="stat-heading">
+      <span>HAPPINESS</span>
+      <span id="happinessValue">75%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill happiness-fill" id="happinessBar"></div>
+    </div>
+  </div>
+</div>
+
+
+<section class="shop-section mobile-shop">
+  <h2>THE FOOD SHOP</h2>
+  <p>Buy something tasty for your pet!</p>
+
+  <div class="food-grid">
+    <button class="food-item" data-food="apple">
+      <span class="food-icon">🍎</span>
+      <span class="food-name">Apple</span>
+      <span class="food-price">5 coins</span>
+    </button>
+
+    <button class="food-item" data-food="meal">
+      <span class="food-icon">🍖</span>
+      <span class="food-name">Big Meal</span>
+      <span class="food-price">10 coins</span>
+    </button>
+
+    <button class="food-item" data-food="treat">
+      <span class="food-icon">🍪</span>
+      <span class="food-name">Treat</span>
+      <span class="food-price">8 coins</span>
+    </button>
+  </div>
+
+  <p id="shopMessage"></p>
+</section>
+
+
+
   <label for="petNameInput">Pet name</label>
   <input
     type="text"

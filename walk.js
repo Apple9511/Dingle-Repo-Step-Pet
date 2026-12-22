@@ -12,14 +12,68 @@ import {
   setDoc,
   updateDoc,
   increment,
-  onSnapshot
+  onSnapshot,
+  runTransaction
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+// ------------------------------------
+// HTML ELEMENTS
+// ------------------------------------
 
 const stepCountDisplay = document.getElementById("stepCount");
 const statusDisplay = document.getElementById("walkStatus");
 const startButton = document.getElementById("startButton");
 const stopButton = document.getElementById("stopButton");
+
+const playerStatus = document.getElementById("playerStatus");
+const mobileCoins = document.getElementById("mobileCoins");
+const petNameInput = document.getElementById("petNameInput");
+const nameStatus = document.getElementById("nameStatus");
+
+const fullnessBar = document.getElementById("fullnessBar");
+const fullnessValue = document.getElementById("fullnessValue");
+const happinessBar = document.getElementById("happinessBar");
+const happinessValue = document.getElementById("happinessValue");
+
+const shopMessage = document.getElementById("shopMessage");
+const foodButtons = document.querySelectorAll(".food-item");
+
+// ------------------------------------
+// GAME SETTINGS
+// ------------------------------------
+
+const foodData = {
+  apple: {
+    name: "Apple",
+    cost: 5,
+    fullness: 15,
+    happiness: 0
+  },
+  meal: {
+    name: "Big Meal",
+    cost: 10,
+    fullness: 30,
+    happiness: 5
+  },
+  treat: {
+    name: "Treat",
+    cost: 8,
+    fullness: 5,
+    happiness: 15
+  }
+};
+
+function clamp(value) {
+  return Math.max(0, Math.min(100, Number(value) || 0));
+}
+
+// ------------------------------------
+// PLAYER AND WALKING VARIABLES
+// ------------------------------------
+
+let playerId = null;
+let petRef = null;
+let petReady = false;
 
 let steps = 0;
 let walking = false;
@@ -31,10 +85,38 @@ let wakeLock = null;
 const STEP_THRESHOLD = 1.2;
 const STEP_COOLDOWN = 350;
 
+// ------------------------------------
+// DISPLAY PET DATA
+// ------------------------------------
 
-let playerId = null;
-let petRef = null;
+function renderPet(pet) {
+  const coins = Number(pet.coins) || 0;
+  const fullness = clamp(pet.fullness);
+  const happiness = clamp(pet.happiness);
 
+  mobileCoins.textContent = coins;
+
+  fullnessBar.style.width = fullness + "%";
+  fullnessValue.textContent = fullness + "%";
+
+  happinessBar.style.width = happiness + "%";
+  happinessValue.textContent = happiness + "%";
+
+  if (document.activeElement !== petNameInput) {
+    petNameInput.value = pet.name || "Walker";
+  }
+
+  // Disable foods the player cannot afford.
+  foodButtons.forEach((button) => {
+    const food = foodData[button.dataset.food];
+
+    button.disabled = !food || coins < food.cost;
+  });
+}
+
+// ------------------------------------
+// CONNECT PLAYER TO FIREBASE
+// ------------------------------------
 
 async function initialisePlayer() {
   try {
@@ -59,68 +141,62 @@ async function initialisePlayer() {
     playerId = user.uid;
     petRef = doc(db, "pets", playerId);
 
-  const petSnapshot = await getDoc(petRef);
+    const petSnapshot = await getDoc(petRef);
 
-const defaults = {
-  name: "Walker",
-  species: "frog",
-  fullness: 65,
-  happiness: 75,
-  coins: 30
-};
+    const defaults = {
+      name: "Walker",
+      species: "frog",
+      fullness: 65,
+      happiness: 75,
+      coins: 30
+    };
 
-// Preserve existing pet data, while filling in any missing fields.
-await setDoc(petRef, {
-  ...defaults,
-  ...(petSnapshot.exists() ? petSnapshot.data() : {})
-}, { merge: true });
+    await setDoc(
+      petRef,
+      {
+        ...defaults,
+        ...(petSnapshot.exists() ? petSnapshot.data() : {})
+      },
+      { merge: true }
+    );
 
-// Listen for live changes from Firestore.
-onSnapshot(petRef, (snapshot) => {
-  if (!snapshot.exists()) {
-    console.error("Pet document does not exist!");
-    return;
-  }
+    // Listen for changes to this pet.
+    onSnapshot(
+      petRef,
+      (snapshot) => {
+        if (!snapshot.exists()) return;
 
-  const pet = snapshot.data();
+        renderPet(snapshot.data());
+      },
+      (error) => {
+        console.error("Firestore listener error:", error);
+        playerStatus.textContent = "Firebase error: " + error.message;
+      }
+    );
 
-  document.getElementById("mobileCoins").textContent =
-    pet.coins ?? 0;
+    petReady = true;
 
-  // Update the name unless the visitor is currently typing.
-  if (document.activeElement !== document.getElementById("petNameInput")) {
-    document.getElementById("petNameInput").value =
-      pet.name || "Walker";
-  }
+    playerStatus.textContent =
+      "Connected! Your pet is ready 🐸";
 
-  console.log("Pet updated:", pet);
-}, (error) => {
-  console.error("Firestore listener error:", error);
-  document.getElementById("playerStatus").textContent =
-    "Firestore error: " + error.message;
-});
-
-document.getElementById("playerStatus").textContent =
-  "Connected! Your pet is ready 🐸";
-
-startButton.disabled = false;
+    startButton.disabled = false;
 
   } catch (error) {
     console.error("Player setup failed:", error);
 
-    document.getElementById("playerStatus").textContent =
+    playerStatus.textContent =
       "Could not connect. Please refresh and try again.";
   }
 }
 
+// ------------------------------------
+// SAVE PET NAME
+// ------------------------------------
 
 async function savePetName() {
-  if (!petRef) return;
+  if (!petRef || !petReady) return;
 
-  const nameInput = document.getElementById("petNameInput");
-  const nameStatus = document.getElementById("nameStatus");
-
-  const newName = nameInput.value.trim();
+  const newName = petNameInput.value.trim();
 
   if (!newName) {
     nameStatus.textContent = "Please enter a pet name!";
@@ -145,12 +221,67 @@ document.getElementById("savePetName").addEventListener(
   savePetName
 );
 
+// ------------------------------------
+// MOBILE FOOD SHOP
+// ------------------------------------
 
+async function feedPet(foodType) {
+  if (!petRef || !petReady) return;
 
-startButton.disabled = true;
+  const food = foodData[foodType];
 
-initialisePlayer();
+  if (!food) return;
 
+  try {
+    shopMessage.textContent = "Preparing " + food.name + "...";
+
+    await runTransaction(db, async (transaction) => {
+      const snapshot = await transaction.get(petRef);
+
+      if (!snapshot.exists()) {
+        throw new Error("Pet not found.");
+      }
+
+      const pet = snapshot.data();
+      const coins = Number(pet.coins) || 0;
+
+      if (coins < food.cost) {
+        throw new Error("Not enough coins!");
+      }
+
+      transaction.update(petRef, {
+        coins: coins - food.cost,
+
+        fullness: clamp(
+          (Number(pet.fullness) || 0) + food.fullness
+        ),
+
+        happiness: clamp(
+          (Number(pet.happiness) || 0) + food.happiness
+        )
+      });
+    });
+
+    shopMessage.textContent =
+      "Yum! Your pet enjoyed the " + food.name + "!";
+
+  } catch (error) {
+    console.error("Shop purchase failed:", error);
+
+    shopMessage.textContent =
+      error.message || "Couldn't buy that food.";
+  }
+}
+
+foodButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    feedPet(button.dataset.food);
+  });
+});
+
+// ------------------------------------
+// STEP COUNTER
+// ------------------------------------
 
 function updateDisplay() {
   stepCountDisplay.textContent = steps;
@@ -175,6 +306,7 @@ function handleMotion(event) {
       acceleration.y ** 2 +
       acceleration.z ** 2
     );
+
   } else if (
     accelerationWithGravity &&
     accelerationWithGravity.x !== null &&
@@ -189,6 +321,7 @@ function handleMotion(event) {
 
     gravity = gravity * 0.9 + magnitude * 0.1;
     motion = Math.abs(magnitude - gravity);
+
   } else {
     return;
   }
@@ -205,27 +338,57 @@ function handleMotion(event) {
     updateDisplay();
 
     if (steps % 100 === 0) {
-        awardCoins();
+      awardCoins();
     }
   }
 
   previousMotion = motion;
 }
 
+// ------------------------------------
+// AWARD WALKING COINS
+// ------------------------------------
+
+async function awardCoins() {
+  if (!petRef || !petReady) return;
+
+  try {
+    await updateDoc(petRef, {
+      coins: increment(10)
+    });
+
+    statusDisplay.textContent =
+      "🎉 100 steps completed! You earned 10 coins!";
+
+  } catch (error) {
+    console.error("Could not award coins:", error);
+
+    statusDisplay.textContent =
+      "Could not save your reward: " + error.message;
+  }
+}
+
+// ------------------------------------
+// START AND STOP WALKING
+// ------------------------------------
+
 async function startWalking() {
   if (walking) return;
+
   if (
     typeof DeviceMotionEvent !== "undefined" &&
     typeof DeviceMotionEvent.requestPermission === "function"
   ) {
     try {
-      const permission = await DeviceMotionEvent.requestPermission();
+      const permission =
+        await DeviceMotionEvent.requestPermission();
 
       if (permission !== "granted") {
         statusDisplay.textContent =
           "Motion permission was not granted.";
         return;
       }
+
     } catch (error) {
       statusDisplay.textContent =
         "Could not access motion sensors.";
@@ -245,7 +408,6 @@ async function startWalking() {
 
   window.addEventListener("devicemotion", handleMotion);
 
-  // Keep the screen awake where supported.
   try {
     if ("wakeLock" in navigator) {
       wakeLock = await navigator.wakeLock.request("screen");
@@ -269,32 +431,19 @@ function stopWalking() {
     wakeLock = null;
   }
 
-  statusDisplay.textContent = "Walking paused.";
+  statusDisplay.textContent = "Walking paused!";
   startButton.disabled = false;
   stopButton.disabled = true;
 }
 
+// ------------------------------------
+// INITIALISE
+// ------------------------------------
 
-async function awardCoins() {
-  if (!petRef) return;
-
-  try {
-    await updateDoc(petRef, {
-      coins: increment(10)
-    });
-
-    statusDisplay.textContent =
-      "🎉 100 steps completed! You earned 10 coins!";
-
-  } catch (error) {
-    console.error("Could not award coins:", error);
-    statusDisplay.textContent =
-      "Could not save your reward: " + error.message;
-  }
-}
-
+startButton.disabled = true;
 
 startButton.addEventListener("click", startWalking);
 stopButton.addEventListener("click", stopWalking);
 
 updateDisplay();
+initialisePlayer();
