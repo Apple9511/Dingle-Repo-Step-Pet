@@ -59,40 +59,51 @@ async function initialisePlayer() {
     playerId = user.uid;
     petRef = doc(db, "pets", playerId);
 
-    const petSnapshot = await getDoc(petRef);
+  const petSnapshot = await getDoc(petRef);
 
-    if (!petSnapshot.exists()) {
-      await setDoc(petRef, {
-        name: "Walker",
-        species: "frog",
-        fullness: 65,
-        happiness: 75,
-        coins: 30
-      });
-    }
+const defaults = {
+  name: "Walker",
+  species: "frog",
+  fullness: 65,
+  happiness: 75,
+  coins: 30
+};
 
-    // Display the saved pet name.
-    const petData = (await getDoc(petRef)).data();
+// Preserve existing pet data, while filling in any missing fields.
+await setDoc(petRef, {
+  ...defaults,
+  ...(petSnapshot.exists() ? petSnapshot.data() : {})
+}, { merge: true });
 
+// Listen for live changes from Firestore.
+onSnapshot(petRef, (snapshot) => {
+  if (!snapshot.exists()) {
+    console.error("Pet document does not exist!");
+    return;
+  }
+
+  const pet = snapshot.data();
+
+  document.getElementById("mobileCoins").textContent =
+    pet.coins ?? 0;
+
+  // Update the name unless the visitor is currently typing.
+  if (document.activeElement !== document.getElementById("petNameInput")) {
     document.getElementById("petNameInput").value =
-      petData.name || "Walker";
+      pet.name || "Walker";
+  }
 
-    // Listen for changes to this player's pet.
-    onSnapshot(petRef, (snapshot) => {
-      if (snapshot.exists()) {
-        const pet = snapshot.data();
+  console.log("Pet updated:", pet);
+}, (error) => {
+  console.error("Firestore listener error:", error);
+  document.getElementById("playerStatus").textContent =
+    "Firestore error: " + error.message;
+});
 
-        document.getElementById("mobileCoins").textContent =
-          pet.coins ?? 0;
-      }
-    }, (error) => {
-      console.error("Pet update error:", error);
-    });
+document.getElementById("playerStatus").textContent =
+  "Connected! Your pet is ready 🐸";
 
-    document.getElementById("playerStatus").textContent =
-      "Connected! Your pet is ready 🐸";
-
-    startButton.disabled = false;
+startButton.disabled = false;
 
   } catch (error) {
     console.error("Player setup failed:", error);
@@ -265,11 +276,9 @@ function stopWalking() {
 
 
 async function awardCoins() {
-  if (!playerId) return;
+  if (!petRef) return;
 
   try {
-    const petRef = doc(db, "pets", playerId);
-
     await updateDoc(petRef, {
       coins: increment(10)
     });
@@ -280,7 +289,7 @@ async function awardCoins() {
   } catch (error) {
     console.error("Could not award coins:", error);
     statusDisplay.textContent =
-      "Could not save your reward. Please try again.";
+      "Could not save your reward: " + error.message;
   }
 }
 
