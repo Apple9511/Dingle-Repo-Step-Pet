@@ -850,3 +850,31 @@ select:focus-visible {
         transition: none !important;
     }
 }
+
+/* Animated pet GIF */
+
+.pet-sprite img,
+.walk-pet img {
+    display: block;
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin: 0 auto;
+    image-rendering: auto;
+    filter: drop-shadow(0 10px 8px rgba(30, 120, 150, 0.2));
+}
+
+.walk-pet img {
+    width: 120px;
+    height: 120px;
+}
+
+/* Keep the floating animation */
+
+.pet-sprite {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.walk-pet {
+    animation: bounce 2s infinite ease-in-out;
+}
