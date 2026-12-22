@@ -337,7 +337,7 @@ function handleMotion(event) {
     lastStepTime = now;
     updateDisplay();
 
-    if (steps % 100 === 0) {
+    if (steps % 10 === 0) {
       awardCoins();
     }
   }
@@ -354,11 +354,11 @@ async function awardCoins() {
 
   try {
     await updateDoc(petRef, {
-      coins: increment(10)
+      coins: increment(1)
     });
 
     statusDisplay.textContent =
-      "🎉 100 steps completed! You earned 10 coins!";
+      "🎉 10 steps completed! You earned 1 coins!";
 
   } catch (error) {
     console.error("Could not award coins:", error);
