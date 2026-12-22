@@ -30,6 +30,21 @@ const defaultPet = {
     coins: 30
 };
 
+const petGifs = {
+    frog: "assets/pets/PhiastIdle.gif",
+    cat: "images/cat.gif",
+    dog: "images/dog.gif",
+    rabbit: "images/rabbit.gif"
+};
+
+function updatePetSprite(species) {
+    const petImage = document.getElementById("petImage");
+
+    if (!petImage) return;
+
+    petImage.src = petGifs[species] || petGifs.frog;
+}
+
 const speciesData = {
     frog: {
         emoji: "🐸",
@@ -221,8 +236,8 @@ function renderPet(pet) {
         speciesData[pet.species]?.description ||
         "Your little companion";
 
-    petSprite.textContent =
-        speciesData[pet.species]?.emoji || "🐾";
+    // Display the animated GIF instead of the emoji
+    updatePetSprite(pet.species);
 
     coinBalance.textContent = pet.coins;
 
@@ -239,32 +254,20 @@ function renderPet(pet) {
     speciesSelect.value = pet.species;
 
     if (fullness < 25) {
-
         petMessage.textContent =
             "I'm hungry! Can I have some food?";
-
     } else if (happiness < 25) {
-
         petMessage.textContent =
             "I'm feeling a little sad...";
-
     } else {
-
         petMessage.textContent =
             "Hello! I'm so happy to see you!";
-
     }
 
-    // Disable food buttons if there are insufficient coins
-
     foodButtons.forEach((button) => {
-
         const food = foodData[button.dataset.food];
-
         button.disabled = !food || pet.coins < food.cost;
-
     });
-
 }
 
 // ------------------------------------
